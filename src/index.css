@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-slate-800 bg-slate-50;
+  }
+}
+
+@layer utilities {
+  @media print {
+    body {
+      @apply bg-white text-black;
+      padding: 1.5cm;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+    
+    .print-hidden {
+      display: none !important;
+    }
+    
+    .print-force-colors {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page {
+      margin: 0;
+    }
+    
+    section {
+      page-break-inside: avoid;
+    }
+    
+    * {
+      box-shadow: none !important;
+    }
+  }
+}
